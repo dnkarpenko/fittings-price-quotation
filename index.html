@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="renderer" content="webkit">
+<meta name="format-detection" content="telephone=no">
+<title>Fittings — Price Quotation · 配件报价单</title>
+<style>
+  :root {
+    --ink: #1a2330;
+    --muted: #5c6b7a;
+    --line: #e4e8ee;
+    --paper: #f3f5f8;
+    --navy: #16324f;
+    --brass: #a9782c;
+    --price: #fff8ec;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.45;
+  }
+  .sheet {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+  header.top {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px 32px 26px;
+  }
+  .brand {
+    margin: 0;
+    letter-spacing: 0.14em;
+    font-size: 13px;
+    font-weight: 700;
+    color: #f0d7a4;
+  }
+  h1 {
+    margin: 10px 0 0;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .zh-title {
+    margin: 6px 0 0;
+    font-size: 22px;
+    font-weight: 600;
+  }
+  .lead {
+    margin: 16px 0 0;
+    max-width: 46rem;
+    color: #d5e0ea;
+    font-size: 16px;
+  }
+  .meta {
+    margin: 14px 0 0;
+    color: #f0d7a4;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+    min-width: 0;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 14px 16px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    min-width: 0;
+  }
+  .num {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--navy);
+  }
+  .photo {
+    margin-top: 8px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    height: 230px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo img {
+    width: 100%;
+    height: 210px;
+    object-fit: contain;
+  }
+  h2 {
+    margin: 12px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+  .price {
+    margin-top: 14px;
+    background: var(--price);
+    border: 1px dashed #e0c48a;
+    border-radius: 12px;
+    padding: 12px 12px 14px;
+  }
+  .price-label {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--brass);
+  }
+  .price-label span {
+    display: block;
+    margin-top: 2px;
+    letter-spacing: 0;
+    font-size: 14px;
+  }
+  .price-box {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid #ead7b0;
+    border-radius: 10px;
+    min-height: 64px;
+    padding: 0 14px;
+  }
+  .price-box span {
+    font-weight: 700;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .price-box input {
+    flex: 1 1 auto;
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: 700 28px/1.2 "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    min-width: 0;
+    max-width: 100%;
+    height: 56px;
+  }
+  .save-row {
+    margin: 16px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .save-row button {
+    appearance: none;
+    border: 0;
+    background: #f0d7a4;
+    color: var(--navy);
+    font: 700 15px/1.2 "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+    padding: 12px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .save-state {
+    color: #d5e0ea;
+    font-size: 14px;
+  }
+  .foot {
+    margin: 22px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  @media (max-width: 800px) {
+    .sheet { padding: 12px 12px 40px; }
+    header.top { padding: 22px 18px; border-radius: 12px; }
+    h1 { font-size: 26px; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .photo { height: 210px; }
+  }
+  @media print {
+    body { background: #fff; }
+    header.top { background: #fff; color: #000; border: 1px solid #ccc; }
+    .brand, .meta, .lead { color: #222; }
+    .grid { gap: 8px; }
+    .card { break-inside: avoid; }
+    .price-box input { border-bottom: 1px solid #999; }
+    .save-row { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="top">
+      <p class="brand">ИНТЕРГАЗСЕРВИС · INTERGASSERVICE</p>
+      <h1>Fittings — Price Quotation</h1>
+      <p class="zh-title">配件报价单</p>
+      <p class="lead">Please write the unit price in US dollars per piece. 请在每一项填写单价，单位：美元 / 件。</p>
+      <p class="meta">70 items · 70 项</p>
+      <p class="save-row">
+        <button type="button" id="save-file">Сохранить цены в файл · 保存到文件</button>
+        <span class="save-state" id="save-state"></span>
+      </p>
+    </header>
+    <form id="quote">
+      <div class="grid">
+<article class="card">
+        <p class="num">No. 1</p>
+        <div class="photo"><img src="images/no-1.jpg" alt="Injector rail inlet nozzle (LPG/CNG) Barracuda, 12 mm"></div>
+        <h2>Injector rail inlet nozzle (LPG/CNG) Barracuda, 12 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-1" data-no="1" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 3</p>
+        <div class="photo"><img src="images/no-3.jpg" alt="Injector rail pressure take-off nozzle (LPG/CNG) Barracuda, 1/8&quot; (female)"></div>
+        <h2>Injector rail pressure take-off nozzle (LPG/CNG) Barracuda, 1/8&quot; (female)</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-3" data-no="3" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 4</p>
+        <div class="photo"><img src="images/no-4.jpg" alt="Injector rail pressure take-off nozzle (LPG/CNG) Rail IG1/IG5/IG8/IG7 Dakota / Valtek type 30"></div>
+        <h2>Injector rail pressure take-off nozzle (LPG/CNG) Rail IG1/IG5/IG8/IG7 Dakota / Valtek type 30</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-4" data-no="4" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 5</p>
+        <div class="photo"><img src="images/no-5.jpg" alt="Injector rail pressure take-off nozzle (LPG/CNG) Rail IG3/IG7 Navajo"></div>
+        <h2>Injector rail pressure take-off nozzle (LPG/CNG) Rail IG3/IG7 Navajo</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-5" data-no="5" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 9</p>
+        <div class="photo"><img src="images/no-9.jpg" alt="Copper tube nut (LPG) Atiker (OC.009) 6 mm, M10x1"></div>
+        <h2>Copper tube nut (LPG) Atiker (OC.009) 6 mm, M10x1</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-9" data-no="9" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 10</p>
+        <div class="photo"><img src="images/no-10.jpg" alt="Copper tube nut (LPG) Atiker (OC.035) 8 mm, M14x1"></div>
+        <h2>Copper tube nut (LPG) Atiker (OC.035) 8 mm, M14x1</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-10" data-no="10" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 11</p>
+        <div class="photo"><img src="images/no-11.jpg" alt="Copper tube nut (LPG) Tomasetto / remote filling unit Lovato 8 mm, M12x1"></div>
+        <h2>Copper tube nut (LPG) Tomasetto / remote filling unit Lovato 8 mm, M12x1</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-11" data-no="11" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 12</p>
+        <div class="photo"><img src="images/no-12.jpg" alt="Copper tube nut (LPG) Tomasetto 6 mm, M10x1"></div>
+        <h2>Copper tube nut (LPG) Tomasetto 6 mm, M10x1</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-12" data-no="12" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 13</p>
+        <div class="photo"><img src="images/no-13.jpg" alt="Conical ferrule (CNG) Tomasetto 6 mm, steel"></div>
+        <h2>Conical ferrule (CNG) Tomasetto 6 mm, steel</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-13" data-no="13" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 14</p>
+        <div class="photo"><img src="images/no-14.jpg" alt="Conical ferrule (CNG) Tomasetto 8 mm, steel"></div>
+        <h2>Conical ferrule (CNG) Tomasetto 8 mm, steel</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-14" data-no="14" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 15</p>
+        <div class="photo"><img src="images/no-15.jpg" alt="Conical ferrule (LPG) 6 mm, brass"></div>
+        <h2>Conical ferrule (LPG) 6 mm, brass</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-15" data-no="15" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 16</p>
+        <div class="photo"><img src="images/no-16.jpg" alt="Conical ferrule (LPG) 8 mm, brass"></div>
+        <h2>Conical ferrule (LPG) 8 mm, brass</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-16" data-no="16" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 17</p>
+        <div class="photo"><img src="images/no-17.jpg" alt="Conical ferrule (LPG) Tomasetto 6 mm, brass"></div>
+        <h2>Conical ferrule (LPG) Tomasetto 6 mm, brass</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-17" data-no="17" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 18</p>
+        <div class="photo"><img src="images/no-18.jpg" alt="Conical ferrule (LPG) Tomasetto 8 mm, brass"></div>
+        <h2>Conical ferrule (LPG) Tomasetto 8 mm, brass</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-18" data-no="18" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 19</p>
+        <div class="photo"><img src="images/no-19.jpg" alt="Adapter (LPG) Atiker (OC.084) straight M10x1/M10x1, 36 mm"></div>
+        <h2>Adapter (LPG) Atiker (OC.084) straight M10x1/M10x1, 36 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-19" data-no="19" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 20</p>
+        <div class="photo"><img src="images/no-20.jpg" alt="Adapter (LPG) Atiker (OC.085) straight M10x1/M12x1, 36 mm"></div>
+        <h2>Adapter (LPG) Atiker (OC.085) straight M10x1/M12x1, 36 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-20" data-no="20" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 23</p>
+        <div class="photo"><img src="images/no-23.jpg" alt="Copper tube adapter (LPG) Atiker (ST.050) elbow 90° 6mm/M10x1 with nut"></div>
+        <h2>Copper tube adapter (LPG) Atiker (ST.050) elbow 90° 6mm/M10x1 with nut</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-23" data-no="23" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 24</p>
+        <div class="photo"><img src="images/no-24.jpg" alt="Copper tube adapter (LPG) Atiker (ST.051) elbow 90° 8mm/M10x1 with nut"></div>
+        <h2>Copper tube adapter (LPG) Atiker (ST.051) elbow 90° 8mm/M10x1 with nut</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-24" data-no="24" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 25</p>
+        <div class="photo"><img src="images/no-25.jpg" alt="Copper tube adapter (LPG) Atiker (ST.052) elbow 90° 8mm/M14x1 with nut"></div>
+        <h2>Copper tube adapter (LPG) Atiker (ST.052) elbow 90° 8mm/M14x1 with nut</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-25" data-no="25" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 26</p>
+        <div class="photo"><img src="images/no-26.jpg" alt="Copper tube adapter (LPG) Atiker (ST.060) elbow 135° 6mm/M10x1 with nut"></div>
+        <h2>Copper tube adapter (LPG) Atiker (ST.060) elbow 135° 6mm/M10x1 with nut</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-26" data-no="26" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 27</p>
+        <div class="photo"><img src="images/no-27.jpg" alt="Copper tube adapter (LPG) Atiker (ST.2001) straight 8mm/M10x1 with nut"></div>
+        <h2>Copper tube adapter (LPG) Atiker (ST.2001) straight 8mm/M10x1 with nut</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-27" data-no="27" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 28</p>
+        <div class="photo"><img src="images/no-28.jpg" alt="Copper tube adapter (LPG) Atiker (ST.300) 6x6 mm with nuts"></div>
+        <h2>Copper tube adapter (LPG) Atiker (ST.300) 6x6 mm with nuts</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-28" data-no="28" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 29</p>
+        <div class="photo"><img src="images/no-29.jpg" alt="Copper tube adapter (LPG) Atiker (ST.301) 6x8 mm with nuts"></div>
+        <h2>Copper tube adapter (LPG) Atiker (ST.301) 6x8 mm with nuts</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-29" data-no="29" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 30</p>
+        <div class="photo"><img src="images/no-30.jpg" alt="Copper tube adapter (LPG) Atiker (ST.302) 8x8 mm with nuts"></div>
+        <h2>Copper tube adapter (LPG) Atiker (ST.302) 8x8 mm with nuts</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-30" data-no="30" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 32</p>
+        <div class="photo"><img src="images/no-32.jpg" alt="Copper tube tee (LPG) Atiker (ST.002) 6x8x6 mm"></div>
+        <h2>Copper tube tee (LPG) Atiker (ST.002) 6x8x6 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-32" data-no="32" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 33</p>
+        <div class="photo"><img src="images/no-33.jpg" alt="Copper tube tee (LPG) Atiker (ST.010) 8x8x8"></div>
+        <h2>Copper tube tee (LPG) Atiker (ST.010) 8x8x8</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-33" data-no="33" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 34</p>
+        <div class="photo"><img src="images/no-34.jpg" alt="Copper tube inlet fitting (LPG) 60° 8 mm, MV Tomasetto (MVAT2016)"></div>
+        <h2>Copper tube inlet fitting (LPG) 60° 8 mm, MV Tomasetto (MVAT2016)</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-34" data-no="34" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 35</p>
+        <div class="photo"><img src="images/no-35.jpg" alt="Reducer fitting (LPG) inlet 6mm/M12x1 for reducer Tomasetto Artic/Antartic"></div>
+        <h2>Reducer fitting (LPG) inlet 6mm/M12x1 for reducer Tomasetto Artic/Antartic</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-35" data-no="35" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 36</p>
+        <div class="photo"><img src="images/no-36.jpg" alt="Coolant fitting (LPG/CNG) 16x9 mm, aluminium (UL-1609)"></div>
+        <h2>Coolant fitting (LPG/CNG) 16x9 mm, aluminium (UL-1609)</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-36" data-no="36" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 37</p>
+        <div class="photo"><img src="images/no-37.jpg" alt="Coolant fitting (LPG/CNG) 20x16 mm, aluminium (UL-2016)"></div>
+        <h2>Coolant fitting (LPG/CNG) 20x16 mm, aluminium (UL-2016)</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-37" data-no="37" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 38</p>
+        <div class="photo"><img src="images/no-38.jpg" alt="Coolant fitting (LPG/CNG) Atiker 16x16 mm, metal (HB.1616)"></div>
+        <h2>Coolant fitting (LPG/CNG) Atiker 16x16 mm, metal (HB.1616)</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-38" data-no="38" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 39</p>
+        <div class="photo"><img src="images/no-39.jpg" alt="Coolant fitting (LPG/CNG) Atiker elbow 16x16 mm, aluminium"></div>
+        <h2>Coolant fitting (LPG/CNG) Atiker elbow 16x16 mm, aluminium</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-39" data-no="39" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 40</p>
+        <div class="photo"><img src="images/no-40.jpg" alt="Coolant fitting (LPG/CNG) Atiker elbow 19x16 mm, aluminium"></div>
+        <h2>Coolant fitting (LPG/CNG) Atiker elbow 19x16 mm, aluminium</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-40" data-no="40" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 41</p>
+        <div class="photo"><img src="images/no-41.jpg" alt="Coolant fitting (LPG/CNG) Atiker elbow 19x19 mm, aluminium"></div>
+        <h2>Coolant fitting (LPG/CNG) Atiker elbow 19x19 mm, aluminium</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-41" data-no="41" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 42</p>
+        <div class="photo"><img src="images/no-42.jpg" alt="Coolant tee fitting (LPG/CNG) 20x16x20 mm, aluminium (UL-201620)"></div>
+        <h2>Coolant tee fitting (LPG/CNG) 20x16x20 mm, aluminium (UL-201620)</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-42" data-no="42" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 43</p>
+        <div class="photo"><img src="images/no-43.jpg" alt="Coolant tee fitting (LPG/CNG) 20x8x20 mm, aluminium"></div>
+        <h2>Coolant tee fitting (LPG/CNG) 20x8x20 mm, aluminium</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-43" data-no="43" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 44</p>
+        <div class="photo"><img src="images/no-44.jpg" alt="Coolant tee fitting (LPG/CNG) 22x16x22 mm, aluminium (UL-221622)"></div>
+        <h2>Coolant tee fitting (LPG/CNG) 22x16x22 mm, aluminium (UL-221622)</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-44" data-no="44" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 46</p>
+        <div class="photo"><img src="images/no-46.jpg" alt="Coolant tee fitting (LPG/CNG) Atiker 16x8x16 mm, aluminium (TE.001)"></div>
+        <h2>Coolant tee fitting (LPG/CNG) Atiker 16x8x16 mm, aluminium (TE.001)</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-46" data-no="46" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 47</p>
+        <div class="photo"><img src="images/no-47.jpg" alt="Coolant tee fitting (LPG/CNG) Atiker 19x16x19 mm, aluminium (TE.004)"></div>
+        <h2>Coolant tee fitting (LPG/CNG) Atiker 19x16x19 mm, aluminium (TE.004)</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-47" data-no="47" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 48</p>
+        <div class="photo"><img src="images/no-48.jpg" alt="Coolant tee fitting (LPG/CNG) Atiker 21x16x21 mm, aluminium (TE.005)"></div>
+        <h2>Coolant tee fitting (LPG/CNG) Atiker 21x16x21 mm, aluminium (TE.005)</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-48" data-no="48" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 49</p>
+        <div class="photo"><img src="images/no-49.jpg" alt="Coolant tee fitting (LPG/CNG) UL-161616 16x16x16 mm, aluminium"></div>
+        <h2>Coolant tee fitting (LPG/CNG) UL-161616 16x16x16 mm, aluminium</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-49" data-no="49" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 50</p>
+        <div class="photo"><img src="images/no-50.jpg" alt="Nozzle (LPG/CNG) vacuum Atiker (SC.028)"></div>
+        <h2>Nozzle (LPG/CNG) vacuum Atiker (SC.028)</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-50" data-no="50" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 52</p>
+        <div class="photo"><img src="images/no-52.jpg" alt="Intake manifold nozzle (LPG/CNG) Atiker (SC.020)"></div>
+        <h2>Intake manifold nozzle (LPG/CNG) Atiker (SC.020)</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-52" data-no="52" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 53</p>
+        <div class="photo"><img src="images/no-53.jpg" alt="Intake manifold nozzle (LPG/CNG) Rail"></div>
+        <h2>Intake manifold nozzle (LPG/CNG) Rail</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-53" data-no="53" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 55</p>
+        <div class="photo"><img src="images/no-55.jpg" alt="Thermoplastic tube fitting nut (LPG) 6 mm"></div>
+        <h2>Thermoplastic tube fitting nut (LPG) 6 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-55" data-no="55" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 56</p>
+        <div class="photo"><img src="images/no-56.jpg" alt="Thermoplastic tube fitting nut (LPG) 8 mm"></div>
+        <h2>Thermoplastic tube fitting nut (LPG) 8 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-56" data-no="56" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 57</p>
+        <div class="photo"><img src="images/no-57.jpg" alt="Thermoplastic tube fitting ferrule (LPG) 6 mm"></div>
+        <h2>Thermoplastic tube fitting ferrule (LPG) 6 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-57" data-no="57" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 58</p>
+        <div class="photo"><img src="images/no-58.jpg" alt="Thermoplastic tube fitting ferrule (LPG) 8 mm"></div>
+        <h2>Thermoplastic tube fitting ferrule (LPG) 8 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-58" data-no="58" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 60</p>
+        <div class="photo"><img src="images/no-60.jpg" alt="Fitting assembled straight ТПТ 8mm/d.6mm"></div>
+        <h2>Fitting assembled straight ТПТ 8mm/d.6mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-60" data-no="60" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 61</p>
+        <div class="photo"><img src="images/no-61.jpg" alt="Thermoplastic tube fitting (LPG) assembled straight 6 mm"></div>
+        <h2>Thermoplastic tube fitting (LPG) assembled straight 6 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-61" data-no="61" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 63</p>
+        <div class="photo"><img src="images/no-63.jpg" alt="Thermoplastic tube fitting (LPG) assembled elbow 135° 6 mm"></div>
+        <h2>Thermoplastic tube fitting (LPG) assembled elbow 135° 6 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-63" data-no="63" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 64</p>
+        <div class="photo"><img src="images/no-64.jpg" alt="Thermoplastic tube fitting (LPG) assembled elbow 135° 8 mm"></div>
+        <h2>Thermoplastic tube fitting (LPG) assembled elbow 135° 8 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-64" data-no="64" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 65</p>
+        <div class="photo"><img src="images/no-65.jpg" alt="Thermoplastic tube fitting (LPG) assembled elbow 90° 6 mm"></div>
+        <h2>Thermoplastic tube fitting (LPG) assembled elbow 90° 6 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-65" data-no="65" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 66</p>
+        <div class="photo"><img src="images/no-66.jpg" alt="Thermoplastic tube fitting (LPG) assembled elbow 90° 6x8 mm"></div>
+        <h2>Thermoplastic tube fitting (LPG) assembled elbow 90° 6x8 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-66" data-no="66" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 67</p>
+        <div class="photo"><img src="images/no-67.jpg" alt="Thermoplastic tube fitting (LPG) assembled elbow 90° 8 mm"></div>
+        <h2>Thermoplastic tube fitting (LPG) assembled elbow 90° 8 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-67" data-no="67" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 68</p>
+        <div class="photo"><img src="images/no-68.jpg" alt="Thermoplastic tube fitting (LPG) assembled elbow 90° 8x6 mm"></div>
+        <h2>Thermoplastic tube fitting (LPG) assembled elbow 90° 8x6 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-68" data-no="68" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 69</p>
+        <div class="photo"><img src="images/no-69.jpg" alt="Thermoplastic tube adapter fitting (LPG) assembled straight 6mm/M10"></div>
+        <h2>Thermoplastic tube adapter fitting (LPG) assembled straight 6mm/M10</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-69" data-no="69" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 70</p>
+        <div class="photo"><img src="images/no-70.jpg" alt="Thermoplastic tube adapter fitting (LPG) assembled straight 8mm/M10"></div>
+        <h2>Thermoplastic tube adapter fitting (LPG) assembled straight 8mm/M10</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-70" data-no="70" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 71</p>
+        <div class="photo"><img src="images/no-71.jpg" alt="Thermoplastic tube adapter fitting (LPG) assembled straight 8mm/M12"></div>
+        <h2>Thermoplastic tube adapter fitting (LPG) assembled straight 8mm/M12</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-71" data-no="71" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 72</p>
+        <div class="photo"><img src="images/no-72.jpg" alt="Thermoplastic tube adapter fitting (LPG) assembled elbow 90° 6mm/M10"></div>
+        <h2>Thermoplastic tube adapter fitting (LPG) assembled elbow 90° 6mm/M10</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-72" data-no="72" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 73</p>
+        <div class="photo"><img src="images/no-73.jpg" alt="Thermoplastic tube adapter fitting (LPG) assembled elbow 90° 8mm/M10"></div>
+        <h2>Thermoplastic tube adapter fitting (LPG) assembled elbow 90° 8mm/M10</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-73" data-no="73" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 74</p>
+        <div class="photo"><img src="images/no-74.jpg" alt="Thermoplastic tube adapter fitting (LPG) assembled elbow 90° 8mm/M12"></div>
+        <h2>Thermoplastic tube adapter fitting (LPG) assembled elbow 90° 8mm/M12</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-74" data-no="74" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 75</p>
+        <div class="photo"><img src="images/no-75.jpg" alt="Adapter coupling fitting (thermoplastic - copper), (LPG) assembled 6x6 mm"></div>
+        <h2>Adapter coupling fitting (thermoplastic - copper), (LPG) assembled 6x6 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-75" data-no="75" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 76</p>
+        <div class="photo"><img src="images/no-76.jpg" alt="Adapter coupling fitting (thermoplastic - copper), (LPG) assembled 8x6 mm"></div>
+        <h2>Adapter coupling fitting (thermoplastic - copper), (LPG) assembled 8x6 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-76" data-no="76" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 77</p>
+        <div class="photo"><img src="images/no-77.jpg" alt="Adapter coupling fitting (thermoplastic - copper), (LPG) assembled 8x8 mm"></div>
+        <h2>Adapter coupling fitting (thermoplastic - copper), (LPG) assembled 8x8 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-77" data-no="77" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 78</p>
+        <div class="photo"><img src="images/no-78.jpg" alt="Thermoplastic tube coupling fitting (LPG) assembled 6x6 mm"></div>
+        <h2>Thermoplastic tube coupling fitting (LPG) assembled 6x6 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-78" data-no="78" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 79</p>
+        <div class="photo"><img src="images/no-79.jpg" alt="Thermoplastic tube coupling fitting (LPG) assembled 6x8 mm"></div>
+        <h2>Thermoplastic tube coupling fitting (LPG) assembled 6x8 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-79" data-no="79" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 80</p>
+        <div class="photo"><img src="images/no-80.jpg" alt="Thermoplastic tube coupling fitting (LPG) assembled 8x8 mm"></div>
+        <h2>Thermoplastic tube coupling fitting (LPG) assembled 8x8 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-80" data-no="80" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 81</p>
+        <div class="photo"><img src="images/no-81.jpg" alt="Thermoplastic tube tee fitting (LPG) assembled 6x6x6 mm"></div>
+        <h2>Thermoplastic tube tee fitting (LPG) assembled 6x6x6 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-81" data-no="81" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+<article class="card">
+        <p class="num">No. 82</p>
+        <div class="photo"><img src="images/no-82.jpg" alt="Thermoplastic tube tee fitting (LPG) assembled 8x8x8 mm"></div>
+        <h2>Thermoplastic tube tee fitting (LPG) assembled 8x8x8 mm</h2>
+        <div class="price">
+          <p class="price-label">UNIT PRICE · USD / PC<span>单价 · 美元 / 件</span></p>
+          <label class="price-box">
+            <span>USD</span>
+            <input name="price-82" data-no="82" inputmode="decimal" autocomplete="off" enterkeyhint="next">
+          </label>
+        </div>
+      </article>
+      </div>
+    </form>
+    <p class="foot">UNIT PRICE USD / PC · 单价为美元 / 件。Prices on this sheet only. 本页只列报价。</p>
+  </div>
+  <script>
+    (function () {
+      var form = document.getElementById("quote");
+      var state = document.getElementById("save-state");
+      var button = document.getElementById("save-file");
+      form.addEventListener("submit", function (e) { e.preventDefault(); });
+      var key = "intergasservice-fittings-prices";
+      var saved = {};
+      try { saved = JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) {}
+      var inputs = form.querySelectorAll("input[data-no]");
+
+      function remember() {
+        try { localStorage.setItem(key, JSON.stringify(saved)); } catch (err) {}
+      }
+
+      for (var i = 0; i < inputs.length; i++) {
+        (function (input) {
+          var no = input.getAttribute("data-no");
+          if (Object.prototype.hasOwnProperty.call(saved, no)) input.value = saved[no];
+          input.addEventListener("input", function () {
+            saved[no] = input.value;
+            remember();
+            state.textContent = "Сохранено в этом браузере · 已保存在此浏览器";
+          });
+        })(inputs[i]);
+      }
+
+      button.addEventListener("click", function () {
+        var root = document.documentElement.cloneNode(true);
+        var live = document.querySelectorAll("input[data-no]");
+        var copy = root.querySelectorAll("input[data-no]");
+        for (var n = 0; n < live.length; n++) copy[n].setAttribute("value", live[n].value);
+        var copyState = root.querySelector("#save-state");
+        if (copyState) copyState.textContent = "";
+        var html = "<!DOCTYPE html>\n" + root.outerHTML;
+        var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = "index.html";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        state.textContent = "Файл index.html скачан. Замените им страницу в той же папке — цены будут внутри файла. 请用下载的文件替换原页面。";
+      });
+    })();
+  </script>
+</body>
+</html>
